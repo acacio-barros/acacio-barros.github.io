@@ -239,6 +239,37 @@ button:focus-visible{
 .line.indent-1{ margin-left: 2ch; }
 .line.indent-2{ margin-left: 4ch; }
 .line.indent-3{ margin-left: 6ch; }
+
+/* Brazil: the Samuel Johnson attribution is a bibliographic reference, not a
+   line of verse. Narrow screens give it its own right-aligned line; from the
+   width where both fit, it shares the quotation's last baseline at the far
+   right of the reading field. */
+.quote-attrib{
+  display: block;
+  text-align: right;
+  text-indent: 0;
+  font-style: normal;
+}
+
+@media (min-width: 44em){
+  .quote-line{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    column-gap: 3em;
+    padding-left: 0;
+    text-indent: 0;
+  }
+  .quote-text{
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+  }
+  .quote-attrib{
+    display: inline;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
 /* Decidido: "O copo" begins where it would if it continued the previous line,
    so the offset is the rendered width of "Começo a revisão. " itself. The
    spacer keeps that width but is not painted, not selectable, and hidden from
